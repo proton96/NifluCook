@@ -217,3 +217,63 @@ flowchart TD
     APP -->|Rol Admin| ADMIN[Panel de Moderación]:::conditional
 
 
+---
+
+## 📌 Punto 1.6: Labelling (Etiquetado de Interfaz)
+
+**Objetivo:** Definir el vocabulario exacto de todos los menús, botones, enlaces y secciones de **NifluCook** mediante una tabla de **Label** y **Scope Note**, sustituyendo tecnicismos de desarrollo (como *CRUD*, *token*, *endpoint* o *estado boolean*) por lenguaje cotidiano comprensible para cualquier usuario[cite: 18, 19].
+
+**Archivo de entrega:** `docs/1.6-labelling.md` (o integrado en el repositorio del proyecto para adjuntar su enlace en la plataforma)[cite: 19].
+
+### Qué debes desarrollar exactamente:
+
+1. **Reglas de redacción del Labelling:**
+   * **Cero tecnicismos:** No uses términos como *"Autenticar"*, *"Payload"*, *"Flag privado"* o *"Panel del sistema"*; usa lenguaje natural como *"Iniciar sesión"*, *"Cuenta privada"* o *"Mi perfil"*[cite: 18].
+   * **Coherencia total con 1.4 y 1.5:** Cada pantalla del **Sitemap (1.5)** y cada acción de la **Task Matrix (1.4)** debe tener su fila correspondiente en la tabla[cite: 19].
+   * **Consistencia de verbos:** Usa infinitivos claros para acciones (*"Crear cuenta"*, *"Añadir a la lista"*, *"Cerrar sesión"*) y sustantivos cortos para vistas o pestañas (*"Inicio"*, *"Lista de la compra"*, *"Mis recetas"*).
+
+2. **Tabla de Labelling completa para NifluCook (`Label` + `Scope Note`):**
+   Incluye esta tabla en el documento de entrega revisando que cubra todas las pantallas y botones de la aplicación[cite: 18, 19]:
+
+| Label (Etiqueta visible) | Scope Note (Descripción funcional) |
+| :--- | :--- |
+| **Iniciar sesión** | Pantalla y botón principal que permite acceder a NifluCook introduciendo correo electrónico y contraseña. |
+| **Crear cuenta** | Enlace y formulario de registro para dar de alta un nuevo usuario privado tras verificar su correo electrónico. |
+| **Olvidé mi contraseña** | Enlace que permite solicitar por correo electrónico un enlace seguro para restablecer la clave de acceso. |
+| **Inicio** | Página principal tras iniciar sesión; muestra el muro con las recetas recientes de los usuarios seguidos y aceptados. |
+| **Filtrar recetas** | Botón desplegable en *Inicio* que permite acotar las recetas mostradas por tiempo de preparación, categoría o ingrediente. |
+| **Explorar** | Sección de búsqueda que permite localizar a otros usuarios por su nombre o alias para enviarles solicitud de seguimiento. |
+| **Seguir / Pendiente / Siguiendo** | Botón de estado en el perfil de otro usuario que permite solicitar acceso a sus recetas, indica que la petición espera aprobación o confirma que ya se le sigue. |
+| **Cuenta privada** | Aviso visual (acompañado de icono de candado) que informa de que las recetas de ese perfil solo son visibles para seguidores aprobados. |
+| **Nueva receta** | Botón principal de la barra de navegación que abre el formulario para publicar una receta con foto, tiempos, ingredientes y pasos. |
+| **Guardar receta** | Botón de confirmación dentro del formulario de creación o edición para publicar los cambios en el perfil del usuario. |
+| **Añadir a la lista** | Botón dentro de cada receta que envía automáticamente sus ingredientes (o los seleccionados) a *Mi lista de la compra*. |
+| **Mi lista de la compra** | Sección principal donde se gestionan los productos pendientes por comprar, permitiendo añadir artículos, marcarlos como comprados o limpiar los ya tachados. |
+| **Limpiar comprados** | Botón de acción rápida que elimina de la lista todos los productos que ya han sido marcados como comprados. |
+| **Mi perfil** | Vista personal que muestra la foto, biografía, contador de seguidores/seguidos y el listado de recetas propias del usuario. |
+| **Mis recetas** | Pestaña dentro de *Mi perfil* que agrupa todas las recetas creadas por el propio usuario para consultarlas, editarlas o borrarlas. |
+| **Editar receta / Eliminar receta** | Botones disponibles únicamente para el autor dentro del detalle de su receta para modificar datos o borrarla definitivamente. |
+| **Solicitudes** | Bandeja dentro de *Mi perfil* donde el usuario visualiza quién quiere seguirle y puede pulsar *Aceptar* o *Rechazar*. |
+| **Aceptar / Rechazar** | Botones de acción directa junto a cada petición pendiente para conceder o denegar acceso a las recetas privadas del perfil. |
+| **Editar perfil** | Formulario que permite actualizar la foto de avatar, el nombre visible y la biografía del usuario. |
+| **Ajustes de cuenta** | Sección para gestionar credenciales de acceso (cambiar contraseña) y preferencias básicas de la cuenta. |
+| **Cerrar sesión** | Botón dentro de *Ajustes de cuenta* que finaliza la sesión activa en el dispositivo y redirige a *Iniciar sesión*. |
+| **Moderación** | Sección exclusiva para usuarios con rol administrador destinada a revisar recetas reportadas y gestionar cuentas. |
+
+3. **Criterios de validación antes de subir:**
+   * Verifica que ningún `Label` contiene jerga técnica de programación[cite: 18].
+   * Comprueba que todos los botones condicionales del Sitemap (*Aceptar/Rechazar*, *Editar/Eliminar receta*, *Moderación*) tienen su `Scope Note` explicando quién puede verlos o ejecutarlos[cite: 16, 18, 19].
+
+---
+
+## ✅ Checklist de Entrega Actualizado (Puntos 1.1 – 1.6)
+
+- [ ] **1.1** Documento `1.1-desk-research.md` (y PDF) con Patrones, Benchmarking de 4 apps y Review Mining[cite: 8, 9].
+- [ ] **1.2** Archivo `personas.js` modificado con 2 perfiles coherentes y verificado visualmente en `index.html`[cite: 10, 11].
+- [ ] **1.3** Archivo `journey.js` modificado con los recorridos completos asociados a los 2 perfiles del punto 1.2[cite: 12, 13].
+- [ ] **1.4** Tabla `Task Matrix` completada con grupos de usuarios, frecuencias (`H/M/L`) y funcionalidades principales en **negrita**[cite: 14, 15].
+- [ ] **1.5** `Sitemap` jerárquico creado con leyenda de vistas estándar, condicionales y opcionales[cite: 16, 17].
+- [ ] **1.6** Tabla `Labelling` completa con `Label` cotidiano y `Scope Note` para todas las funcionalidades[cite: 18, 19].
+- [ ] **Git:** Cambios subidos al repositorio compartido con commit descriptivo (`docs(ux): add labelling 1.6`).
+
+
