@@ -132,10 +132,88 @@ Esta guía contiene las instrucciones paso a paso para desarrollar y entregar co
 
 ---
 
-## ✅ Checklist de Entrega Actualizado (Puntos 1.1 – 1.4)
+## 📌 Punto 1.5: Sitemap (Mapa del Sitio Web)
 
-- [ ] **1.1** Documento `1.1-desk-research.md` (y PDF) con Patrones, Benchmarking de 4 apps y Review Mining.
-- [ ] **1.2** Archivo `personas.js` modificado con 2 perfiles coherentes y verificado visualmente en `index.html`.
-- [ ] **1.3** Archivo `journey.js` modificado con los recorridos completos asociados a los 2 perfiles del punto 1.2.
-- [ ] **1.4** Tabla `Task Matrix` completada con grupos de usuarios, frecuencias (`H/M/L`) y funcionalidades principales en **negrita**.
-- [ ] **Git:** Cambios subidos al repositorio compartido con commit descriptivo (`docs(ux): add task matrix 1.4`).[cite: 14, 15]
+**Objetivo:** Diseñar el diagrama jerárquico que muestra todas las pantallas de **NifluCook** y cómo están conectadas entre sí, remarcando visualmente las vistas condicionales (según estado de autenticación o si el usuario es seguidor aceptado) y las acciones opcionales como filtros de búsqueda.
+
+**Archivo de entrega:** `docs/1.5-sitemap.md` (o integrado en el repositorio del proyecto para entregar su enlace en la plataforma).
+
+### Qué debes desarrollar exactamente:
+
+1. **Estructura y Jerarquía de Pantallas (100 % coherente con la Task Matrix 1.4):**
+   Divide la arquitectura en dos grandes bloques según el estado de sesión del usuario[cite: 16, 17]:
+   * **Zona Pública (Usuario No Autenticado):**
+     * *Pantalla de Bienvenida / Inicio de Sesión*
+     * *Crear Cuenta* -> *Verificación por Correo Electrónico*
+     * *Recuperar Contraseña* -> *Restablecer Contraseña (enlace email)*
+   * **Zona Privada (Usuario Autenticado — Navegación Principal):**
+     * **Inicio (Feed Social):** Muestra las recetas de usuarios seguidos aceptados + *Filtros opcionales* (por tiempo, categoría o ingrediente) -> *Detalle de Receta* -> *Añadir ingredientes a mi lista de la compra*.
+     * **Explorar Usuarios:** Buscador de personas -> *Perfil de Otro Usuario* (vista condicional según privacidad):
+       * *Si NO es seguidor aceptado:* Vista restringida con candado + botón *Solicitar seguimiento* (*Pendiente*).
+       * *Si ES seguidor aceptado:* Vista completa con biografía y listado de recetas -> *Detalle de Receta*.
+     * **Nueva Receta:** Formulario de creación (título, foto, tiempos, raciones, ingredientes estructurados y pasos).
+     * **Mi Lista de la Compra:** Vista activa en tiempo real con ítems pendientes (tachado rápido), bloque de comprados, añadir producto manual y vaciar comprados.
+     * **Mi Perfil:**
+       * *Mis Recetas:* Listado propio -> *Detalle de Receta* -> *Editar / Eliminar Receta*.
+       * *Solicitudes de Seguimiento:* Bandeja para *Aceptar* o *Rechazar* peticiones pendientes (y ver seguidores/seguidos).
+       * *Editar Perfil y Cuenta:* Cambiar avatar/biografía, cambiar contraseña y *Cerrar Sesión*.
+     * **Panel de Administración (Condicional — Solo Rol Admin):** Moderación de recetas reportadas y gestión de cuentas.
+
+2. **Diagrama del Sitemap (Código Mermaid listo para renderizar en GitHub):**
+   Incluye este diagrama en el documento de entrega. Los colores diferencian las pantallas estándar, las **vistas/acciones condicionales** (privacidad, seguidores o rol admin) y las **acciones opcionales** (filtros):
+
+```mermaid
+flowchart TD
+    %% Estilos según el estándar de la asignatura (estándar, condicional, opcional)
+    classDef standard fill:#ffffff,stroke:#333333,stroke-width:1.5px,color:#111111;
+    classDef conditional fill:#fadbd8,stroke:#c0392b,stroke-width:1.5px,color:#111111;
+    classDef optional fill:#d5f5e3,stroke:#27ae60,stroke-width:1.5px,color:#111111;
+
+    ROOT[NifluCook PWA]:::standard
+
+    %% ZONA PÚBLICA
+    ROOT --> AUTH[Zona Pública / Acceso]:::standard
+    AUTH --> LOGIN[Iniciar Sesión]:::standard
+    AUTH --> REGISTER[Crear Cuenta]:::standard
+    REGISTER --> VERIFY[Verificar Email]:::standard
+    AUTH --> FORGOT[Olvidé mi Contraseña]:::standard
+    FORGOT --> RESET[Restablecer Clave vía Email]:::standard
+
+    %% ZONA PRIVADA (APP PRINCIPAL)
+    LOGIN -->|Autenticado| APP[Navegación Principal]:::standard
+
+    %% 1. FEED
+    APP --> FEED[Inicio / Feed Social]:::standard
+    FEED --> FILTERS[Aplicar Filtros de Búsqueda]:::optional
+    FEED --> RECIPE_DETAIL[Ver Detalle de Receta]:::standard
+    RECIPE_DETAIL --> ADD_LIST[Añadir Ingredientes a Lista]:::standard
+
+    %% 2. EXPLORAR Y PRIVACIDAD
+    APP --> EXPLORE[Buscar Usuarios]:::standard
+    EXPLORE --> OTHER_PROFILE[Perfil de Otro Usuario]:::standard
+    OTHER_PROFILE -->|No seguido / Privado| LOCKED[Vista Privada con Candado]:::conditional
+    LOCKED --> REQ_FOLLOW[Enviar Solicitud de Seguimiento]:::conditional
+    OTHER_PROFILE -->|Seguidor Aceptado| UNLOCKED[Ver Recetas del Usuario]:::conditional
+    UNLOCKED --> RECIPE_DETAIL
+
+    %% 3. CREAR RECETA
+    APP --> CREATE_RECIPE[Crear Nueva Receta]:::standard
+
+    %% 4. LISTA DE LA COMPRA
+    APP --> SHOPPING[Mi Lista de la Compra]:::standard
+    SHOPPING --> SHOP_ACTIONS[Añadir / Tachar / Limpiar Comprados]:::standard
+
+    %% 5. MI PERFIL
+    APP --> PROFILE[Mi Perfil]:::standard
+    PROFILE --> MY_RECIPES[Mis Recetas]:::standard
+    MY_RECIPES --> RECIPE_DETAIL
+    RECIPE_DETAIL -->|Autor| EDIT_RECIPE[Editar / Eliminar Receta]:::conditional
+    PROFILE --> REQUESTS[Gestionar Solicitudes Pendientes]:::conditional
+    REQUESTS --> ACCEPT_REJECT[Aceptar / Rechazar Seguidor]:::conditional
+    PROFILE --> SETTINGS[Ajustes de Perfil y Cuenta]:::standard
+    SETTINGS --> LOGOUT[Cerrar Sesión]:::standard
+
+    %% 6. ADMIN
+    APP -->|Rol Admin| ADMIN[Panel de Moderación]:::conditional
+
+
