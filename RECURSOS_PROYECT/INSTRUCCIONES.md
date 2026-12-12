@@ -89,9 +89,53 @@ Esta guía contiene las instrucciones paso a paso para desarrollar y entregar co
 
 ---
 
-## ✅ Checklist de Entrega (Puntos 1.1 – 1.3)
+---
+
+## 📌 Punto 1.4: Task Matrix (Matriz de Tareas)
+
+**Objetivo:** Definir por primera vez el inventario completo de funcionalidades de **NifluCook**, identificar qué grupos de usuarios las utilizan y establecer su frecuencia de uso (`H` = High / Alta, `M` = Medium / Media, `L` = Low / Baja), destacando en **negrita** las funcionalidades críticas de la aplicación.
+
+**Archivo de entrega:** `docs/1.4-task-matrix.md` (o sección dentro del repositorio del proyecto para adjuntar su enlace en la plataforma).
+
+### Qué debes desarrollar exactamente:
+
+1. **Definir los Grupos de Usuarios de NifluCook:**
+   * **Usuario Visitante (No autenticado):** Solo puede ver la pantalla de bienvenida/login, registrarse, verificar su cuenta por correo o solicitar el restablecimiento de contraseña.
+   * **Usuario Registrado (Creador y Comprador):** Perfil principal que gestiona su propia lista de la compra, crea/edita sus recetas y administra su perfil privado.
+   * **Seguidor Aceptado:** Usuario aprobado previamente que puede visualizar el feed y el listado de recetas compartidas en el perfil de otro usuario.
+   * **Administrador:** Encargado de moderar contenido reportado, gestionar incidencias de usuarios y supervisar el estado del sistema.
+
+2. **Completar la Matriz de Tareas (Frecuencias `H`, `M`, `L` y Funcionalidades Clave en Negrita):**
+   Revisa e incorpora esta tabla base asegurándote de que todas las funcionalidades nucleares estén resaltadas en **negrita**:
+
+| Tareas / Funcionalidades | Visitante (No auth) | Usuario Registrado | Seguidor Aceptado | Administrador |
+| :--- | :---: | :---: | :---: | :---: |
+| **Registrarse y verificar cuenta por email** | **L** | - | - | - |
+| **Iniciar sesión / Cerrar sesión** | **M** | **M** | **M** | **M** |
+| Recuperar contraseña olvidada (vía email) | L | L | L | L |
+| **Gestionar lista de la compra (añadir/tachar/eliminar)** | - | **H** | - | - |
+| **Añadir ingredientes de una receta a la lista** | - | **H** | **H** | - |
+| **Crear, editar y eliminar recetas propias (con foto)** | - | **H** | - | - |
+| **Ver feed de recetas de usuarios seguidos** | - | **H** | **H** | - |
+| **Ver detalle de receta (ingredientes y pasos)** | - | **H** | **H** | M |
+| Buscar usuarios y enviar solicitud de seguimiento | - | M | M | - |
+| **Aceptar o rechazar solicitudes de seguimiento** | - | **M** | - | - |
+| Ver perfil privado (solo cabecera y estado candado) | - | M | - | M |
+| **Ver perfil completo y recetas de usuario seguido** | - | - | **H** | M |
+| Editar mi perfil (foto, biografía y datos de cuenta) | - | L | L | L |
+| Recibir notificaciones (solicitudes / aprobaciones) | - | M | M | L |
+| Moderar recetas o suspender cuentas | - | - | - | M |
+
+3. **Criterios de validación antes de subir:**
+   * Comprueba que **todas las funcionalidades principales** (lista de la compra, crear receta, añadir ingredientes a la lista, feed social y control de solicitudes de cuenta privada) están marcadas en **negrita** tanto en el nombre de la tarea como en su frecuencia dominante.
+   * Verifica que la tabla es 100 % coherente con las necesidades (*Goals*) detectadas en los perfiles de `personas.js` (Punto 1.2) y las fases del `journey.js` (Punto 1.3).
+
+---
+
+## ✅ Checklist de Entrega Actualizado (Puntos 1.1 – 1.4)
 
 - [ ] **1.1** Documento `1.1-desk-research.md` (y PDF) con Patrones, Benchmarking de 4 apps y Review Mining.
 - [ ] **1.2** Archivo `personas.js` modificado con 2 perfiles coherentes y verificado visualmente en `index.html`.
 - [ ] **1.3** Archivo `journey.js` modificado con los recorridos completos asociados a los 2 perfiles del punto 1.2.
-- [ ] **Git:** Cambios subidos al repositorio compartido con commits descriptivos (`docs: add desk research 1.1`, `feat(ux): add personas 1.2`, `feat(ux): add journey map 1.3`).[cite: 8, 9, 10, 11, 12, 13]
+- [ ] **1.4** Tabla `Task Matrix` completada con grupos de usuarios, frecuencias (`H/M/L`) y funcionalidades principales en **negrita**.
+- [ ] **Git:** Cambios subidos al repositorio compartido con commit descriptivo (`docs(ux): add task matrix 1.4`).[cite: 14, 15]
